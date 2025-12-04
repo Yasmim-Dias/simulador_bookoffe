@@ -5,11 +5,6 @@ let AventureiroDAO = require("../modelo/AventureiroDAO");
 let Aventureiro = require("../classes/Aventureiro");
 
 let meuAveDAO = new AventureiroDAO();
-//cria alguns objetos
-let ave1 = new Aventureiro(1, "Aribaldo", "Pipoqueiro");
-let ave2 = new Aventureiro(2, "Firmina", "Quentão Maker");
-meuAveDAO.add(ave1);
-meuAveDAO.add(ave2);
 
 //Criação do "banco de dados" da Guilda
 let GuildaDAO = require('../modelo/GuildaDAO');
@@ -41,16 +36,16 @@ router.get("/pagina", function (req, res) {
 });
 
 /*Rota que retorna todos os aventureiros, em json */
-router.get("/aventureiro", function (req, res) {
-  const aventureiros = meuAveDAO.getAll();
+router.get("/aventureiro", async function (req, res) {
+  const aventureiros = await meuAveDAO.getAll();
   res.json(aventureiros);
 });
 
 /*rota que retorna um aventureiro, pelo seu ID*/
-router.get("/aventureiro/:id", function (req, res) {
+router.get("/aventureiro/:id", async function (req, res) {
   try {
     let id = req.params.id;
-    let retorno = meuAveDAO.get(id);
+    let retorno = await meuAveDAO.get(id);
     if( retorno != null  ){
       res.status(200).json(retorno);
     }else{
@@ -63,7 +58,7 @@ router.get("/aventureiro/:id", function (req, res) {
 });
 
 /*Rota que cria um aventureiro*/
-router.post("/aventureiro", function (req, res) {
+router.post("/aventureiro", async function (req, res) {
   try {
     //pegar os dados vindos da req (Parser)
     let dados = req.body;
@@ -74,7 +69,7 @@ router.post("/aventureiro", function (req, res) {
     //criar um aventureiro com os dados
     let aventureiro = new Aventureiro(dados.id, dados.nome, dados.classe);
     //persistir os dados
-    meuAveDAO.add(aventureiro);
+    await meuAveDAO.add(aventureiro);
     //retornar uma resposta
     res.status(201).json({ mensagem: "Aventureiro criado com sucesso!" });
   } catch (error) {
@@ -83,12 +78,12 @@ router.post("/aventureiro", function (req, res) {
 });
 
 /*Rota para atualizar um aventureiro*/
-router.put("/aventureiro/:id", function (req, res) {
+router.put("/aventureiro/:id", async function (req, res) {
   try {
     const { id } = req.params;
     let dados = req.body;
 
-    let aventureiroAtualizado = meuAveDAO.update(id, dados);
+    let aventureiroAtualizado = await meuAveDAO.update(id, dados);
 
     if (aventureiroAtualizado == null) {
       res.status(404).json({ mensagem: "Aventureiro não encontrado." });
@@ -107,7 +102,7 @@ router.put("/aventureiro/:id", function (req, res) {
 :id --> vai capturar o dado da requisição para uma variável
 de parâmetro. (params)
 */
-router.delete("/aventureiro/:id", function (req, res) {
+router.delete("/aventureiro/:id", async function (req, res) {
   try {
     let id = req.params.id;
     let queries = req.query.varQuery;
@@ -116,7 +111,7 @@ router.delete("/aventureiro/:id", function (req, res) {
     //verificar se o objeto existe
     if (meuAveDAO._procuraAventureiro(id)) {
       //faz a exclusão
-      let retorno = meuAveDAO.delete(id);
+      let retorno = await meuAveDAO.delete(id);
       if (retorno != null) {
         res.status(200).json(retorno);
       } else {

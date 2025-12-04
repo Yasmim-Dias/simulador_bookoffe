@@ -6,7 +6,7 @@ Deve ter um método para saudação, onde o aventureiro apresenta-se de acordo c
 
  */
 
-class Aventureiro {
+/**class Aventureiro {
   constructor(id, nome, classe) {
     this.id = id;
     this.nome = nome;
@@ -32,6 +32,40 @@ class Aventureiro {
     }
     return apresentacao;
   }
-}
+}*/
 
 module.exports = Aventureiro;
+
+class Usuario {
+  constructor(id, nome, telefone, email, endereco) {
+    this.id = id;
+    this.nome = nome;
+    this.telefone = telefone;
+    this.email = email;
+    this.endereco = endereco;
+
+    this.cartoes = []; // Lista de cartões cadastrados
+  }
+
+  addCartao(cartao) {
+    this.cartoes.push(cartao);
+  }
+
+  apresentar() {
+    let apresentacao = `Usuário: ${this.nome}\nTelefone: ${this.telefone}\nE-mail: ${this.email}\nEndereço: ${this.endereco}.`;
+
+    if (this.cartoes.length > 0) {
+      let apresentaCartoes = "\nCartões cadastrados: ";
+      this.cartoes.forEach((c) => {
+        apresentaCartoes += `\n- Cartão final ${c.numero.slice(-4)}`;
+      });
+      apresentacao += apresentaCartoes;
+    } else {
+      apresentacao += "\nNenhum cartão cadastrado.";
+    }
+
+    return apresentacao;
+  }
+}
+
+module.exports = Usuario;

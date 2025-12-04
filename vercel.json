@@ -8,19 +8,19 @@
   ],
   "routes": [
     {
-      "src": "/aventureiro",
+      "src": "/usuario",
       "dest": "index.js"
     },
     {
-      "src": "/aventureiro/(.*)",
+      "src": "/usuario/(.*)",
       "dest": "index.js"
     },
     {
-      "src": "/guilda",
+      "src": "/cartao",
       "dest": "index.js"
     },
     {
-      "src": "/guilda/(.*)",
+      "src": "/cartao",
       "dest": "index.js"
     },
     {
